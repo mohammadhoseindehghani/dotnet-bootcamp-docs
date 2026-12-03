@@ -89,7 +89,7 @@ title: معرفی مسیر سی‌شارپ
 </a>
 <a class="session-card" href="session-15/">
   <span class="step-number">۱۵</span>
-  <div><h3>جلسهٔ پانزدهم · مدیریت خطا و Exception Handling</h3><p><bdi dir="ltr">1405/10/09</bdi> · انواع خطا، Exception، ساختار try/catch، چند catch، اطلاعات خطا و انتخاب بین validation و exception handling</p></div>
+  <div><h3>جلسهٔ پانزدهم · مدیریت خطا و Exception Handling</h3><p><bdi dir="ltr">1405/09/10</bdi> · انواع خطا، Exception، ساختار try/catch، چند catch، اطلاعات خطا و انتخاب بین validation و exception handling</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
 </div>
