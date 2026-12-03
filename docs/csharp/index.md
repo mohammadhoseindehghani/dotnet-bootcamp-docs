@@ -82,6 +82,11 @@ title: معرفی مسیر سی‌شارپ
   <div><h3>جلسهٔ سیزدهم · پروژهٔ گلستان، Casting، Boxing و Service</h3><p><bdi dir="ltr">1405/09/05</bdi> · مقایسهٔ نسخه‌ها، کاربر جاری، Upcasting و Downcasting، Boxing و Unboxing و دلیل استفاده از Service</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-14/">
+  <span class="step-number">۱۴</span>
+  <div><h3>جلسهٔ چهاردهم · مدیریت خطا و Exception Handling</h3><p><bdi dir="ltr">1405/10/09</bdi> · انواع خطا، Exception، ساختار try/catch، چند catch، اطلاعات خطا و انتخاب بین validation و exception handling</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
 
 درس‌ها به ترتیب جلسات تنظیم شده‌اند. تمرین هر جلسه فقط به مفاهیم همان جلسه و جلسه‌های قبل نیاز دارد. جلسه‌های بعدی هم‌زمان با پیشرفت بوت‌کمپ اضافه می‌شوند.
