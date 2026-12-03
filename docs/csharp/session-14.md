@@ -143,7 +143,7 @@ if (divisor != 0)
 }
 else
 {
-    Console.WriteLine("مقسوم‌علیه نباید صفر باشد.");
+    Console.WriteLine("The divisor must not be zero.");
 }
 ```
 
@@ -152,16 +152,16 @@ else
 ### پیشگیری با `TryParse`
 
 ```csharp
-Console.Write("سن را وارد کنید: ");
+Console.Write("Enter your age: ");
 string? input = Console.ReadLine();
 
 if (int.TryParse(input, out int age))
 {
-    Console.WriteLine($"سن ثبت‌شده: {age}");
+    Console.WriteLine($"Registered age: {age}");
 }
 else
 {
-    Console.WriteLine("سن باید یک عدد صحیح باشد.");
+    Console.WriteLine("Age must be an integer.");
 }
 ```
 
@@ -198,20 +198,20 @@ catch
 مثال:
 
 ```csharp
-Console.Write("یک عدد وارد کنید: ");
+Console.Write("Enter a number: ");
 string? input = Console.ReadLine();
 
 try
 {
     int number = int.Parse(input!);
-    Console.WriteLine($"دو برابر عدد: {number * 2}");
+    Console.WriteLine($"Double the number: {number * 2}");
 }
 catch
 {
-    Console.WriteLine("ورودی قابل تبدیل به عدد نبود.");
+    Console.WriteLine("The input could not be converted to a number.");
 }
 
-Console.WriteLine("پایان برنامه");
+Console.WriteLine("End of program");
 ```
 
 اگر ورودی معتبر باشد:
@@ -239,11 +239,11 @@ Console.WriteLine("پایان برنامه");
 try
 {
     int number = int.Parse("abc");
-    Console.WriteLine("این خط اجرا نمی‌شود.");
+    Console.WriteLine("This line will not run.");
 }
 catch
 {
-    Console.WriteLine("خطا مدیریت شد.");
+    Console.WriteLine("The error was handled.");
 }
 ```
 
@@ -296,8 +296,8 @@ Input string was not in a correct format.
 ```csharp
 catch (FormatException ex)
 {
-    Console.WriteLine("لطفاً فقط عدد صحیح وارد کنید.");
-    Console.WriteLine($"جزئیات فنی: {ex.Message}");
+    Console.WriteLine("Please enter an integer only.");
+    Console.WriteLine($"Technical details: {ex.Message}");
 }
 ```
 
@@ -429,10 +429,10 @@ Student student = (Student)user;
 یک عملیات ممکن است به دلایل متفاوتی شکست بخورد. می‌توانیم برای هر نوع Exception یک `catch` جدا بنویسیم:
 
 ```csharp
-Console.Write("عدد اول را وارد کنید: ");
+Console.Write("Enter the first number: ");
 string? firstInput = Console.ReadLine();
 
-Console.Write("عدد دوم را وارد کنید: ");
+Console.Write("Enter the second number: ");
 string? secondInput = Console.ReadLine();
 
 try
@@ -441,21 +441,21 @@ try
     int second = int.Parse(secondInput!);
     int result = first / second;
 
-    Console.WriteLine($"نتیجه: {result}");
+    Console.WriteLine($"Result: {result}");
 }
 catch (FormatException ex)
 {
-    Console.WriteLine("هر دو ورودی باید عدد صحیح باشند.");
+    Console.WriteLine("Both inputs must be integers.");
     Console.WriteLine(ex.Message);
 }
 catch (OverflowException ex)
 {
-    Console.WriteLine("عدد واردشده از محدودهٔ int خارج است.");
+    Console.WriteLine("The entered number is outside the int range.");
     Console.WriteLine(ex.Message);
 }
 catch (DivideByZeroException ex)
 {
-    Console.WriteLine("تقسیم بر صفر امکان‌پذیر نیست.");
+    Console.WriteLine("Division by zero is not allowed.");
     Console.WriteLine(ex.Message);
 }
 ```
@@ -473,11 +473,11 @@ try
 }
 catch (FormatException ex)
 {
-    Console.WriteLine($"قالب نامعتبر: {ex.Message}");
+    Console.WriteLine($"Invalid format: {ex.Message}");
 }
 catch (Exception ex)
 {
-    Console.WriteLine($"خطای پیش‌بینی‌نشده: {ex.Message}");
+    Console.WriteLine($"Unexpected error: {ex.Message}");
 }
 ```
 
@@ -511,15 +511,15 @@ catch (Exception ex)
 ```csharp
 catch (FormatException ex)
 {
-    Console.WriteLine("ورودی عددی نیست.");
+    Console.WriteLine("The input is not a number.");
 }
 catch (OverflowException ex)
 {
-    Console.WriteLine("عدد بیش از حد بزرگ یا کوچک است.");
+    Console.WriteLine("The number is too large or too small.");
 }
 catch (Exception ex)
 {
-    Console.WriteLine("خطای پیش‌بینی‌نشده‌ای رخ داد.");
+    Console.WriteLine("An unexpected error occurred.");
     Console.WriteLine(ex.Message);
 }
 ```
@@ -533,17 +533,17 @@ catch (Exception ex)
 ```csharp
 try
 {
-    Console.WriteLine("شروع عملیات");
+    Console.WriteLine("Operation started");
     int number = int.Parse(Console.ReadLine()!);
     Console.WriteLine(number);
 }
 catch (FormatException ex)
 {
-    Console.WriteLine($"ورودی نامعتبر: {ex.Message}");
+    Console.WriteLine($"Invalid input: {ex.Message}");
 }
 finally
 {
-    Console.WriteLine("عملیات پایان یافت.");
+    Console.WriteLine("Operation finished.");
 }
 ```
 
@@ -566,10 +566,10 @@ try ناموفق ─► catch ─────► finally ─► ادامهٔ ب�
 نسخهٔ اول بدون مدیریت خطا:
 
 ```csharp
-Console.Write("عدد اول: ");
+Console.Write("First number: ");
 int first = int.Parse(Console.ReadLine()!);
 
-Console.Write("عدد دوم: ");
+Console.Write("Second number: ");
 int second = int.Parse(Console.ReadLine()!);
 
 Console.WriteLine(first / second);
@@ -585,48 +585,48 @@ Console.WriteLine(first / second);
 ```csharp
 try
 {
-    Console.Write("عدد اول: ");
+    Console.Write("First number: ");
     int first = int.Parse(Console.ReadLine()!);
 
-    Console.Write("عدد دوم: ");
+    Console.Write("Second number: ");
     int second = int.Parse(Console.ReadLine()!);
 
-    Console.WriteLine($"نتیجه: {first / second}");
+    Console.WriteLine($"Result: {first / second}");
 }
 catch (FormatException)
 {
-    Console.WriteLine("ورودی باید عدد صحیح باشد.");
+    Console.WriteLine("The input must be an integer.");
 }
 catch (OverflowException)
 {
-    Console.WriteLine("عدد در محدودهٔ int نیست.");
+    Console.WriteLine("The number is outside the int range.");
 }
 catch (DivideByZeroException)
 {
-    Console.WriteLine("عدد دوم نباید صفر باشد.");
+    Console.WriteLine("The second number must not be zero.");
 }
 ```
 
 نسخهٔ سوم با پیشگیری از وضعیت عادی و پیام دقیق:
 
 ```csharp
-Console.Write("عدد اول: ");
+Console.Write("First number: ");
 bool firstIsValid = int.TryParse(Console.ReadLine(), out int first);
 
-Console.Write("عدد دوم: ");
+Console.Write("Second number: ");
 bool secondIsValid = int.TryParse(Console.ReadLine(), out int second);
 
 if (!firstIsValid || !secondIsValid)
 {
-    Console.WriteLine("هر دو ورودی باید عدد صحیح باشند.");
+    Console.WriteLine("Both inputs must be integers.");
 }
 else if (second == 0)
 {
-    Console.WriteLine("عدد دوم نباید صفر باشد.");
+    Console.WriteLine("The second number must not be zero.");
 }
 else
 {
-    Console.WriteLine($"نتیجه: {first / second}");
+    Console.WriteLine($"Result: {first / second}");
 }
 ```
 
@@ -637,20 +637,20 @@ else
 ```csharp
 int[] scores = { 18, 16, 20 };
 
-Console.Write("شمارهٔ خانه را وارد کنید: ");
+Console.Write("Enter an index: ");
 
 try
 {
     int index = int.Parse(Console.ReadLine()!);
-    Console.WriteLine($"نمره: {scores[index]}");
+    Console.WriteLine($"Score: {scores[index]}");
 }
 catch (FormatException)
 {
-    Console.WriteLine("شمارهٔ خانه باید عدد صحیح باشد.");
+    Console.WriteLine("The index must be an integer.");
 }
 catch (IndexOutOfRangeException)
 {
-    Console.WriteLine("چنین خانه‌ای در آرایه وجود ندارد.");
+    Console.WriteLine("That index does not exist in the array.");
 }
 ```
 
@@ -663,7 +663,7 @@ if (index >= 0 && index < scores.Length)
 }
 else
 {
-    Console.WriteLine("index خارج از محدوده است.");
+    Console.WriteLine("The index is out of range.");
 }
 ```
 
@@ -674,12 +674,12 @@ else
 فرض کنیم کاربر باید شناسهٔ یک کلاس را وارد کند:
 
 ```csharp
-Console.Write("شناسهٔ کلاس را وارد کنید: ");
+Console.Write("Enter the class ID: ");
 string? input = Console.ReadLine();
 
 if (!int.TryParse(input, out int classId))
 {
-    Console.WriteLine("شناسهٔ کلاس باید عدد باشد.");
+    Console.WriteLine("The class ID must be a number.");
 }
 else
 {
@@ -688,15 +688,15 @@ else
 
     if (selectedClass == null)
     {
-        Console.WriteLine("کلاسی با این شناسه پیدا نشد.");
+        Console.WriteLine("No class was found with this ID.");
     }
     else if (selectedClass.RemainingCapacity <= 0)
     {
-        Console.WriteLine("ظرفیت کلاس تکمیل است.");
+        Console.WriteLine("The class is full.");
     }
     else
     {
-        Console.WriteLine("کلاس برای ثبت انتخاب شد.");
+        Console.WriteLine("The class was selected for registration.");
     }
 }
 ```
@@ -734,10 +734,10 @@ try
 }
 catch (FormatException)
 {
-    Console.WriteLine("ورودی نامعتبر است.");
+    Console.WriteLine("The input is invalid.");
 }
 
-Console.WriteLine("عدد با موفقیت ثبت شد."); // ممکن است دروغ باشد.
+Console.WriteLine("The number was registered successfully."); // ممکن است دروغ باشد.
 ```
 
 پیام موفقیت باید فقط در مسیری چاپ شود که عملیات واقعاً موفق شده است.
@@ -751,7 +751,7 @@ Console.WriteLine("عدد با موفقیت ثبت شد."); // ممکن است �
 ```csharp
 catch (Exception)
 {
-    Console.WriteLine("یک خطایی شد!");
+    Console.WriteLine("Something went wrong!");
 }
 ```
 
