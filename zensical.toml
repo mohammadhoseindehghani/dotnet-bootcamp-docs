@@ -21,7 +21,8 @@ nav = [
     { "جلسهٔ یازدهم · interface، extension method و List" = "csharp/session-11.md" },
     { "جلسهٔ دوازدهم · تحلیل پروژهٔ گلستان" = "csharp/session-12.md" },
     { "جلسهٔ سیزدهم · پروژهٔ گلستان، Casting، Boxing و Service" = "csharp/session-13.md" },
-    { "جلسهٔ چهاردهم · مدیریت خطا و Exception Handling" = "csharp/session-14.md" }
+    { "جلسهٔ چهاردهم · فایل، Serialization و Repository Pattern" = "csharp/session-14.md" },
+    { "جلسهٔ پانزدهم · مدیریت خطا و Exception Handling" = "csharp/session-15.md" }
   ] }
 ]
 
