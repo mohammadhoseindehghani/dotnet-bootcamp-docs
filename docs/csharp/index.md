@@ -84,12 +84,12 @@ title: معرفی مسیر سی‌شارپ
 </a>
 <a class="session-card" href="session-14/">
   <span class="step-number">۱۴</span>
-  <div><h3>جلسهٔ چهاردهم · فایل، Serialization و Repository Pattern</h3><p><bdi dir="ltr">1405/09/12</bdi> · استفادهٔ آموزشی از AI، متدهای File، JSON، Newtonsoft.Json، self-reference loop و جداسازی روش ذخیره‌سازی</p></div>
+  <div><h3>جلسهٔ چهاردهم · مدیریت خطا و Exception Handling</h3><p><bdi dir="ltr">1405/09/10</bdi> · انواع خطا، Exception، ساختار try/catch، چند catch، اطلاعات خطا و انتخاب بین validation و exception handling</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
 <a class="session-card" href="session-15/">
   <span class="step-number">۱۵</span>
-  <div><h3>جلسهٔ پانزدهم · مدیریت خطا و Exception Handling</h3><p><bdi dir="ltr">1405/09/10</bdi> · انواع خطا، Exception، ساختار try/catch، چند catch، اطلاعات خطا و انتخاب بین validation و exception handling</p></div>
+  <div><h3>جلسهٔ پانزدهم · فایل، Serialization و Repository Pattern</h3><p><bdi dir="ltr">1405/09/12</bdi> · استفادهٔ آموزشی از AI، متدهای File، JSON، Newtonsoft.Json، self-reference loop و جداسازی روش ذخیره‌سازی</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
 </div>
