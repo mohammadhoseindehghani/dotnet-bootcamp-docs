@@ -901,5 +901,5 @@ Exception گزارشی از یک وضعیت غیرعادی هنگام اجرای
 
 - [جلسهٔ سوم: آرایه، متن و `TryParse`](session-03.md)
 - [جلسهٔ دوازدهم: تحلیل پروژهٔ گلستان](session-12.md)
-- [جلسهٔ سیزدهم: Casting، Boxing و Service](session-13.md)
+- [جلسهٔ سیزدهم: Service، `throw` و تبدیل نوع‌ها](session-13.md)
 

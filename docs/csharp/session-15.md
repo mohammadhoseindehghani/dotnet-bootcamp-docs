@@ -1086,6 +1086,6 @@ serializer را آگاهانه تنظیم می‌کنیم
 
 - [جلسهٔ یازدهم: Interface و List](session-11.md)
 - [جلسهٔ دوازدهم: تحلیل پروژهٔ گلستان](session-12.md)
-- [جلسهٔ سیزدهم: Casting، Boxing و Service](session-13.md)
+- [جلسهٔ سیزدهم: Service، `throw` و تبدیل نوع‌ها](session-13.md)
 - [جلسهٔ چهاردهم: مدیریت خطا و Exception Handling](session-14.md)
 

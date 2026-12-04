@@ -1,10 +1,10 @@
 ---
-title: جلسهٔ سیزدهم · پروژهٔ گلستان، Casting، Boxing و Service
+title: جلسهٔ سیزدهم · پروژهٔ گلستان، Service، throw و Casting
 ---
 
-# جلسهٔ سیزدهم · توسعهٔ پروژهٔ گلستان، Casting، Boxing و لایهٔ Service
+# جلسهٔ سیزدهم · توسعهٔ پروژهٔ گلستان، Service، `throw` و تبدیل نوع‌ها
 
-<div class="lesson-intro">تاریخ برگزاری: <bdi dir="ltr">1405/09/05</bdi><br>در این جلسه نسخهٔ دوم پروژهٔ گلستان را با نسخهٔ قبلی مقایسه می‌کنیم، مسیر ورود و انتخاب کلاس را قدم‌به‌قدم می‌خوانیم، با دلیل استفاده از Service آشنا می‌شویم و Upcasting، Downcasting، Boxing و Unboxing را با مثال‌های ساده یاد می‌گیریم.</div>
+<div class="lesson-intro">تاریخ برگزاری: <bdi dir="ltr">1405/09/05</bdi><br>در این جلسه نسخهٔ دوم پروژهٔ گلستان را با نسخهٔ قبلی مقایسه می‌کنیم، مسیر ورود و انتخاب کلاس را قدم‌به‌قدم می‌خوانیم، با دلیل استفاده از Service و ایجاد آگاهانهٔ Exception با <code>throw</code> آشنا می‌شویم و Upcasting، Downcasting، Boxing و Unboxing را با مثال‌های ساده یاد می‌گیریم.</div>
 
 این جلسه هنوز مقدماتی است. هدف فعلاً ساختن معماری بی‌نقص یا سامانهٔ کامل دانشگاه نیست؛ می‌خواهیم مسئولیت بخش‌های مختلف برنامه را تشخیص بدهیم و تبدیل نوع‌ها را درست بفهمیم.
 
@@ -299,7 +299,482 @@ if (classItem.RemainingCapacity > 0)
 }
 ```
 
-## ۹. Boxing چیست؟
+## ۹. ایجاد آگاهانهٔ خطا با `throw`
+
+تا اینجا بیشتر خطاها را زمانی دیده‌ایم که خود .NET نتوانسته عملیاتی را ادامه دهد؛ مثلاً تبدیل متن نامعتبر به عدد یا دسترسی به خانه‌ای خارج از آرایه. اما گاهی **خود برنامه بهتر از runtime می‌داند که ادامهٔ عملیات اشتباه است**.
+
+برای مثال Service گلستان می‌داند:
+
+- یک استاد نباید از عملیات مخصوص دانشجو استفاده کند؛
+- کلاس بدون ظرفیت نباید ثبت شود؛
+- یک دانشجو نباید یک کلاس را دوبار بگیرد؛
+- تعداد واحدهای دانشجو نباید از سقف مجاز عبور کند.
+
+این قوانین را runtime به‌تنهایی نمی‌شناسد. ما باید آن‌ها را بررسی کنیم و اگر ادامهٔ متد معتبر نیست، یک Exception ایجاد کنیم.
+
+به این کار **throw کردن**، **raise کردن** یا **ایجاد Exception** می‌گویند.
+
+```csharp
+throw new InvalidOperationException("The class is full.");
+```
+
+این خط سه بخش مهم دارد:
+
+```text
+throw  new  InvalidOperationException("The class is full.")
+  │     │                │                       │
+  │     │                │                       └── Message
+  │     │                └── نوع Exception
+  │     └── ساختن object خطا
+  └── متوقف‌کردن مسیر عادی و پرتاب Exception
+```
+
+### چه اتفاقی پس از `throw` می‌افتد؟
+
+```csharp
+void CheckAge(int age)
+{
+    if (age < 0)
+    {
+        throw new ArgumentOutOfRangeException(
+            nameof(age),
+            "Age cannot be negative.");
+    }
+
+    Console.WriteLine("Age is valid.");
+}
+```
+
+اگر `age` منفی باشد:
+
+1. یک object از نوع `ArgumentOutOfRangeException` ساخته می‌شود؛
+2. `throw` اجرای عادی متد را همان‌جا متوقف می‌کند؛
+3. خط `Console.WriteLine` اجرا نمی‌شود؛
+4. Exception به کدی منتقل می‌شود که متد `CheckAge` را صدا زده است؛
+5. اگر جایی آن را مدیریت نکند، برنامه معمولاً متوقف می‌شود.
+
+```text
+CheckAge(-2)
+    ↓
+age < 0 ؟ ── بله ──► throw Exception
+    │                    ↓
+    └── خیر ───────► ادامهٔ متد
+```
+
+پس `throw` یک پیام چاپ نمی‌کند و مقدار `false` نیز برنمی‌گرداند؛ مسیر عادی اجرای برنامه را قطع می‌کند و اطلاعات خطا را به caller می‌فرستد.
+
+## ۱۰. چرا خودمان Exception ایجاد می‌کنیم؟
+
+### جلوگیری از ادامهٔ وضعیت نامعتبر
+
+بدون `throw` ممکن است برنامه پس از تشخیص مشکل باز هم دادهٔ اشتباه ذخیره کند:
+
+```csharp
+public void RegisterClass(Student student, Class classItem)
+{
+    if (classItem.RemainingCapacity <= 0)
+    {
+        Console.WriteLine("The class is full.");
+    }
+
+    student.Classes.Add(classItem);
+    classItem.Students.Add(student);
+}
+```
+
+چاپ پیام اجرای متد را متوقف نمی‌کند. بنابراین دانشجو با وجود تکمیل ظرفیت ثبت می‌شود.
+
+نسخهٔ درست‌تر:
+
+```csharp
+public void RegisterClass(Student student, Class classItem)
+{
+    if (classItem.RemainingCapacity <= 0)
+    {
+        throw new InvalidOperationException(
+            "The class is full.");
+    }
+
+    student.Classes.Add(classItem);
+    classItem.Students.Add(student);
+}
+```
+
+حالا پس از `throw` دو خط `Add` اجرا نمی‌شوند.
+
+### اعلام روشن شکست عملیات به caller
+
+Service نباید مجبور باشد تصمیم بگیرد پیام در console، وب یا برنامهٔ موبایل چگونه نمایش داده شود. Service فقط شکست عملیات را با یک Exception معنادار اعلام می‌کند. لایهٔ بالاتر تصمیم می‌گیرد چگونه واکنش نشان دهد.
+
+```text
+UI / Program
+    │ درخواست ثبت کلاس
+    ▼
+Service
+    │ قانون را بررسی می‌کند
+    ├── معتبر ──► ثبت انجام می‌شود
+    └── نامعتبر ► throw Exception
+                       │
+                       └── UI تصمیم می‌گیرد چه پیامی نشان دهد
+```
+
+### مشخص‌کردن قرارداد متد
+
+وقتی یک متد می‌گوید `student` نباید `null` باشد، با Exception می‌تواند این قرارداد را enforce کند:
+
+```csharp
+public void AddStudent(Student? student)
+{
+    if (student == null)
+    {
+        throw new ArgumentNullException(nameof(student));
+    }
+
+    InMemoryDB.Users.Add(student);
+}
+```
+
+کلمهٔ `nameof(student)` متن `"student"` را به‌شکل امن تولید می‌کند. اگر بعداً نام parameter را تغییر دهیم، compiler نیز این عبارت را با نام جدید هماهنگ می‌کند.
+
+## ۱۱. انتخاب نوع مناسب Exception
+
+همهٔ مشکلات نباید با یک نوع عمومی اعلام شوند. نوع دقیق‌تر، دلیل شکست را بهتر منتقل می‌کند.
+
+| نوع Exception | چه زمانی مناسب است؟ | مثال |
+| --- | --- | --- |
+| `ArgumentNullException` | یک argument اجباری `null` است | `student` ارسال نشده است. |
+| `ArgumentException` | argument وجود دارد ولی معتبر نیست | نام درس خالی است. |
+| `ArgumentOutOfRangeException` | مقدار argument بیرون محدوده است | تعداد واحد منفی است. |
+| `InvalidOperationException` | object یا برنامه در وضعیت مناسب اجرای عملیات نیست | ظرفیت کلاس تکمیل است. |
+| `KeyNotFoundException` | داده‌ای با شناسه یا کلید موردنظر پیدا نشده است | کلاسی با `classId` وجود ندارد. |
+
+لازم نیست نوع‌ها را فقط حفظ کنیم. این سؤال را بپرسیم:
+
+> مشکل از ورودی متد است یا از وضعیت فعلی برنامه؟
+
+- اگر parameter اشتباه است، یکی از Exceptionهای خانوادهٔ argument معمولاً مناسب است.
+- اگر parameter می‌تواند درست باشد اما وضعیت فعلی اجازهٔ عملیات را نمی‌دهد، `InvalidOperationException` معمولاً معنی بهتری دارد.
+
+### مثال در سازنده
+
+```csharp
+public class Course
+{
+    public Course(string courseName, int unit)
+    {
+        if (string.IsNullOrWhiteSpace(courseName))
+        {
+            throw new ArgumentException(
+                "Course name is required.",
+                nameof(courseName));
+        }
+
+        if (unit <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(unit),
+                "Unit must be greater than zero.");
+        }
+
+        CourseName = courseName;
+        Unit = unit;
+    }
+
+    public string CourseName { get; set; }
+    public int Unit { get; set; }
+}
+```
+
+با این کار object ناقص ساخته نمی‌شود:
+
+```csharp
+Course course = new Course("", -2);
+```
+
+سازنده قبل از ساخت یک Course نامعتبر، Exception ایجاد می‌کند.
+
+## ۱۲. مثال کامل `throw` در Service گلستان
+
+نسخهٔ زیر چند قانون ساده را در یک نقطه نگه می‌دارد:
+
+```csharp
+public void RegisterClass(int classId)
+{
+    if (InMemoryDB.CurrentUser is not Student student)
+    {
+        throw new InvalidOperationException(
+            "Only students can register for a class.");
+    }
+
+    Class? classItem = InMemoryDB.Classes
+        .FirstOrDefault(item => item.Id == classId);
+
+    if (classItem == null)
+    {
+        throw new KeyNotFoundException(
+            "The requested class was not found.");
+    }
+
+    if (classItem.RemainingCapacity <= 0)
+    {
+        throw new InvalidOperationException(
+            "The class is full.");
+    }
+
+    if (student.Classes.Contains(classItem))
+    {
+        throw new InvalidOperationException(
+            "The student has already registered for this class.");
+    }
+
+    int unitAfterRegistration =
+        student.UnitCountInCurrentTerm + classItem.Course.Unit;
+
+    if (unitAfterRegistration > Student.MaxUnit)
+    {
+        throw new InvalidOperationException(
+            "The maximum unit limit would be exceeded.");
+    }
+
+    student.Classes.Add(classItem);
+    classItem.Students.Add(student);
+    student.UnitCountInCurrentTerm = unitAfterRegistration;
+}
+```
+
+ترتیب این متد را تحلیل کنیم:
+
+1. نقش کاربر بررسی می‌شود؛
+2. وجود کلاس بررسی می‌شود؛
+3. ظرفیت بررسی می‌شود؛
+4. ثبت تکراری بررسی می‌شود؛
+5. سقف واحد بررسی می‌شود؛
+6. فقط پس از عبور از تمام قانون‌ها، داده تغییر می‌کند.
+
+این ترتیب مهم است. اگر پیش از تمام validationها دانشجو را به لیست اضافه کنیم و بعد Exception رخ دهد، ممکن است داده در وضعیت نیمه‌کاره باقی بماند.
+
+```text
+ابتدا همهٔ قانون‌ها را بررسی کن
+              ↓
+اگر مشکلی بود throw کن
+              ↓
+فقط در مسیر معتبر داده را تغییر بده
+```
+
+## ۱۳. ایجاد Exception با مدیریت آن فرق دارد
+
+دو مفهوم جدا داریم:
+
+```text
+throw                 try / catch
+ایجاد و اعلام خطا     دریافت و مدیریت خطا
+```
+
+Service ممکن است Exception را throw کند و `Program.cs` آن را مدیریت کند:
+
+```csharp
+try
+{
+    service.RegisterClass(classId);
+    Console.WriteLine("Registration completed successfully.");
+}
+catch (KeyNotFoundException ex)
+{
+    Console.WriteLine(ex.Message);
+}
+catch (InvalidOperationException ex)
+{
+    Console.WriteLine(ex.Message);
+}
+```
+
+مزیت این جداسازی:
+
+- Service قانون را می‌شناسد؛
+- console نحوهٔ نمایش پیام را می‌شناسد؛
+- یک UI وب می‌تواند همان Exception را به پیام یا response مناسب تبدیل کند؛
+- Service به `Console.WriteLine` وابسته نمی‌شود.
+
+در جلسهٔ مدیریت خطا، `try/catch` را با جزئیات بیشتری بررسی می‌کنیم. فعلاً تفاوت «ایجاد خطا» و «مدیریت خطا» را به‌خاطر بسپاریم.
+
+## ۱۴. آیا برای هر نتیجهٔ ناموفق باید `throw` کنیم؟
+
+خیر. Exception برای همهٔ شرط‌های عادی بهترین انتخاب نیست.
+
+### حالت قابل‌انتظار با `TryParse`
+
+کاربر ممکن است به‌جای عدد متن وارد کند. این اتفاق در ورودی console عادی و قابل‌انتظار است:
+
+```csharp
+if (!int.TryParse(Console.ReadLine(), out int classId))
+{
+    Console.WriteLine("Class ID must be a number.");
+    return;
+}
+```
+
+اینجا `TryParse` روشن‌تر از ایجاد عمدی Exception است.
+
+### متدی با خروجی `bool`
+
+گاهی شکست بخشی طبیعی از سؤال متد است:
+
+```csharp
+public bool CheckPassword(string password)
+{
+    return password == Password;
+}
+```
+
+رمز اشتباه به معنی crash یا وضعیت غیرعادی برنامه نیست؛ نتیجهٔ طبیعی بررسی، `false` است.
+
+### زمانی که `throw` معنی خوبی دارد
+
+```csharp
+public void ChangePassword(string newPassword)
+{
+    if (string.IsNullOrWhiteSpace(newPassword))
+    {
+        throw new ArgumentException(
+            "Password is required.",
+            nameof(newPassword));
+    }
+
+    if (newPassword.Length < 6)
+    {
+        throw new ArgumentException(
+            "Password must contain at least 6 characters.",
+            nameof(newPassword));
+    }
+
+    Password = newPassword;
+}
+```
+
+این متد قول داده password را تغییر دهد. اگر preconditionهای لازم رعایت نشده باشند، با Exception اعلام می‌کند که عملیات قابل انجام نیست.
+
+انتخاب میان `bool`، مقدار `null`، پیام نتیجه یا Exception به قرارداد متد و طراحی برنامه بستگی دارد. برای این مرحله از قانون سادهٔ زیر استفاده کنیم:
+
+| وضعیت | انتخاب معمول |
+| --- | --- |
+| یک نتیجهٔ عادی و قابل‌انتظار | `if`، `bool`، `TryParse` یا `null` |
+| argument نامعتبر برای یک متد | `ArgumentException`های مناسب |
+| عملیات در وضعیت فعلی غیرممکن است | `InvalidOperationException` |
+| برنامه نمی‌تواند مسیر عادی متد را درست ادامه دهد | ایجاد Exception مناسب |
+
+## ۱۵. پیام Exception باید چگونه باشد؟
+
+پیام باید توضیح دهد **چه چیزی نامعتبر است**، نه اینکه فقط بگوید خطایی رخ داد.
+
+نامناسب:
+
+```csharp
+throw new Exception("Error");
+```
+
+بهتر:
+
+```csharp
+throw new InvalidOperationException(
+    "The class is full and cannot accept another student.");
+```
+
+پیام خوب:
+
+- کوتاه و مشخص است؛
+- علت شکست را بیان می‌کند؛
+- اطلاعات حساس مثل password را نمایش نمی‌دهد؛
+- با نوع Exception هماهنگ است.
+
+برای دانشجوها مهم است تفاوت این دو را ببینند:
+
+```csharp
+// Message برای توضیح مشکل
+throw new ArgumentException(
+    "Course name is required.",
+    nameof(courseName));
+```
+
+`nameof(courseName)` نام parameter را نیز در Exception ثبت می‌کند و پیدا کردن ورودی مشکل‌دار را آسان‌تر می‌سازد.
+
+## ۱۶. `throw;` و پرتاب دوبارهٔ همان Exception
+
+گاهی یک لایه Exception را می‌گیرد، کاری مثل ثبت اطلاعات انجام می‌دهد و سپس می‌خواهد همان خطا به caller بالاتر برسد:
+
+```csharp
+try
+{
+    service.RegisterClass(classId);
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Technical log: {ex.Message}");
+    throw;
+}
+```
+
+`throw;` همان Exception فعلی را دوباره پرتاب می‌کند و اطلاعات مسیر اصلی خطا را حفظ می‌کند.
+
+در چنین حالتی معمولاً نباید بنویسیم:
+
+```csharp
+throw ex;
+```
+
+`throw ex;` مسیر ثبت‌شدهٔ خطا را از محل جدید شروع می‌کند و پیدا کردن منشأ اصلی مشکل را سخت‌تر می‌سازد. فعلاً اگر هدف rethrow کردن همان Exception است، شکل درست را به‌صورت `throw;` به‌خاطر بسپار.
+
+> گرفتن Exception فقط برای اینکه فوراً دوباره آن را throw کنیم معمولاً ارزشی ندارد. catch باید دلیل مشخصی مثل ثبت log، افزودن اطلاعات مفید یا تبدیل آگاهانهٔ خطا داشته باشد.
+
+## ۱۷. اشتباه‌های رایج هنگام `throw`
+
+### چاپ پیام بدون متوقف‌کردن عملیات
+
+اگر ادامهٔ عملیات داده را خراب می‌کند، `Console.WriteLine` کافی نیست.
+
+### استفاده از `Exception` عمومی برای همه‌چیز
+
+```csharp
+throw new Exception("Invalid data");
+```
+
+نوع دقیق‌تر به caller اجازه می‌دهد مشکلات مختلف را جدا مدیریت کند.
+
+### throw کردن برای رفتارهای کاملاً عادی
+
+برای جست‌وجویی که «پیدا نشدن» نتیجه‌ای طبیعی است، گاهی `null` مناسب‌تر است. قرارداد متد باید روشن کند کدام رفتار انتظار می‌رود.
+
+### تغییر داده پیش از پایان validation
+
+ابتدا قانون‌ها را بررسی کنیم، سپس objectها را تغییر دهیم؛ وگرنه Exception می‌تواند داده را نیمه‌کاره باقی بگذارد.
+
+### نمایش اطلاعات حساس در Message
+
+هیچ‌وقت password، اطلاعات امنیتی یا دادهٔ خصوصی را داخل پیام خطا قرار ندهیم.
+
+### گرفتن و مخفی‌کردن Exception
+
+اگر caller باید بداند عملیات شکست خورده است، Exception را بی‌دلیل نبلعیم و موفقیت جعلی گزارش نکنیم.
+
+## ۱۸. جریان ذهنی انتخاب رفتار مناسب
+
+```text
+یک وضعیت نامعتبر دیده‌ام
+          ↓
+آیا یک ورودی عادی کاربر و قابل بررسی است؟
+    ├── بله ──► validation / if / TryParse
+    └── خیر
+          ↓
+آیا نتیجهٔ طبیعی متد می‌تواند false یا null باشد؟
+    ├── بله ──► قرارداد متد را روشن تعریف کن
+    └── خیر
+          ↓
+آیا ادامهٔ متد نادرست یا غیرممکن است؟
+    └── بله ──► Exception دقیق و معنادار throw کن
+```
+
+هدف زیادکردن تعداد Exceptionها نیست؛ هدف این است که برنامه در وضعیت نامعتبر ساکت و اشتباه ادامه ندهد.
+
+## ۱۹. Boxing چیست؟
 
 ابتدا دو خانوادهٔ نوع را یادآوری کنیم:
 
@@ -354,7 +829,7 @@ Console.WriteLine(boxed);  // 10
 
 تغییر `number` مقدار داخل جعبه را تغییر نمی‌دهد، چون هنگام Boxing مقدار کپی شده است.
 
-## ۱۰. Unboxing چیست؟
+## ۲۰. Unboxing چیست؟
 
 برای بیرون آوردن value type از `object` باید نوع دقیق آن را مشخص کنیم:
 
@@ -420,7 +895,7 @@ bool state = (bool)boxedState;
 
 Boxing فقط برای عددها نیست؛ هر value type می‌تواند box شود.
 
-## ۱۱. مثال‌های روزمره‌تر Boxing و Unboxing
+## ۲۱. مثال‌های روزمره‌تر Boxing و Unboxing
 
 ### لیست قدیمی و غیرجنریک
 
@@ -474,7 +949,7 @@ User user = student;
 
 هر دو `Student` و `User` reference type هستند. این Upcasting است، نه Boxing.
 
-## ۱۲. Upcasting و Downcasting
+## ۲۲. Upcasting و Downcasting
 
 در پروژهٔ گلستان، `Student` و `Teacher` از `User` ارث‌بری کرده‌اند. پس هر دانشجو یک کاربر هم هست؛ اما هر کاربر لزوماً دانشجو نیست. همین جمله، منطق دو تبدیل مهم را روشن می‌کند.
 
@@ -614,7 +1089,7 @@ User user = student;
 
 **Boxing نیست**؛ یک Upcasting ساده است.
 
-## ۱۳. خطاهای رایج در تبدیل‌ها
+## ۲۳. خطاهای رایج در تبدیل‌ها
 
 ### Unboxing با نوع اشتباه
 
@@ -641,7 +1116,7 @@ double number = Convert.ToDouble(value); // 12.0
 
 `Convert.ToDouble` با cast مستقیم یکسان نیست. این متد مقدار را به عدد جدید تبدیل می‌کند؛ درحالی‌که Unboxing باید ابتدا نوع دقیق داخل جعبه را بیرون بیاورد.
 
-## ۱۴. هزینهٔ Boxing و دلیل توجه به آن
+## ۲۴. هزینهٔ Boxing و دلیل توجه به آن
 
 Boxing معمولاً این هزینه‌ها را دارد:
 
@@ -652,7 +1127,7 @@ Boxing معمولاً این هزینه‌ها را دارد:
 
 در مثال‌های کوچک این هزینه نگران‌کننده نیست. هدف فعلی شناخت رفتار است، نه بهینه‌سازی زودهنگام. انتخاب نوع مناسب مثل `List<int>` به‌جای مجموعهٔ `object` معمولاً خودبه‌خود بسیاری از Boxingهای غیرضروری را حذف می‌کند.
 
-## ۱۵. مسیر کامل ورود دانشجو
+## ۲۵. مسیر کامل ورود دانشجو
 
 ```text
 شروع برنامه
@@ -693,7 +1168,7 @@ switch (user)
 }
 ```
 
-## ۱۶. بخش‌های ناتمام و نکته‌های نسخهٔ فعلی
+## ۲۶. بخش‌های ناتمام و نکته‌های نسخهٔ فعلی
 
 پروژه آموزشی و در حال تکمیل است. هنگام خواندن آن این موارد را بدانیم:
 
@@ -710,7 +1185,7 @@ switch (user)
 
 این موارد برای سرزنش کد نیستند؛ هر کدام مرز فعلی پروژه و یک تمرین خوب برای مرحلهٔ بعد را نشان می‌دهند.
 
-## ۱۷. چند سؤال برای اطمینان از یادگیری
+## ۲۷. چند سؤال برای اطمینان از یادگیری
 
 1. چرا `List<User>` می‌تواند هم دانشجو و هم استاد نگه دارد؟
 2. `CurrentUser` چه مسئله‌ای را حل می‌کند؟
@@ -724,8 +1199,14 @@ switch (user)
 10. چرا تبدیل `CurrentUser` به `Student` را Unboxing نمی‌نامیم؟
 11. چرا Upcasting به cast صریح نیاز ندارد، اما Downcasting ممکن است خطرناک باشد؟
 12. چگونه با `is` از `InvalidCastException` جلوگیری می‌کنیم؟
+13. `throw` چه تفاوتی با چاپ یک پیام خطا دارد؟
+14. چرا Service جای مناسبی برای enforce کردن قوانین ثبت کلاس است؟
+15. تفاوت `ArgumentException` و `InvalidOperationException` چیست؟
+16. چرا بهتر است پیش از تغییر لیست‌ها، تمام validationها انجام شوند؟
+17. چه زمانی `TryParse` یا خروجی `bool` از throw کردن مناسب‌تر است؟
+18. تفاوت `throw;` و `throw ex;` چیست؟
 
-## ۱۸. تمرین‌ها
+## ۲۸. تمرین‌ها
 
 ### تمرین ۱: پیش‌بینی خروجی
 
@@ -784,9 +1265,46 @@ Student fourth = (Student)third;
 3. فقط برای دانشجوها `StudentNO` را چاپ کن؛
 4. توضیح بده چرا cast مستقیم همهٔ اعضا به `Student` اشتباه است.
 
+### تمرین ۷: اعتبارسنجی Course با `throw`
+
+برای کلاس `Course` سازنده‌ای بنویس که:
+
+1. نام خالی را با `ArgumentException` رد کند؛
+2. تعداد واحد صفر یا منفی را با `ArgumentOutOfRangeException` رد کند؛
+3. فقط پس از عبور از validationها propertyها را مقداردهی کند.
+
+### تمرین ۸: قوانین `RegisterClass`
+
+متد ثبت کلاس را طوری کامل کن که برای این حالت‌ها Exception مناسب ایجاد کند:
+
+- کاربر جاری دانشجو نیست؛
+- کلاس پیدا نشده است؛
+- ظرفیت تکمیل است؛
+- کلاس قبلاً ثبت شده است؛
+- سقف واحد رد می‌شود.
+
+سپس در `Program.cs` با `try/catch` پیام هر خطا را نمایش بده.
+
+### تمرین ۹: انتخاب میان نتیجه و Exception
+
+برای هر مورد تصمیم بگیر `bool`، `null`، validation یا Exception مناسب‌تر است و دلیل بنویس:
+
+1. بررسی درست‌بودن password؛
+2. تبدیل ورودی console به عدد؛
+3. تلاش برای ثبت کلاس تکمیل‌شده؛
+4. جست‌وجوی اختیاری دانشجو با نام؛
+5. ارسال `null` به متدی که حتماً Student لازم دارد؛
+6. ساخت Course با واحد منفی.
+
+### تمرین ۱۰: جلوگیری از تغییر نیمه‌کاره
+
+نسخه‌ای اشتباه بنویس که ابتدا دانشجو را به یک لیست اضافه می‌کند و بعد ظرفیت را بررسی می‌کند. سپس آن را اصلاح کن تا تمام قانون‌ها پیش از تغییر داده بررسی شوند. توضیح بده نسخهٔ اول چگونه می‌تواند داده‌ها را ناسازگار کند.
+
 ## جمع‌بندی
 
 نسخهٔ دوم گلستان مسئولیت‌ها را روشن‌تر کرده است: موجودیت‌ها مدل داده‌اند، `InMemoryDB` دادهٔ موقت و کاربر جاری را نگه می‌دارد، Service عملیات را انجام می‌دهد و `Program.cs` با کاربر ارتباط برقرار می‌کند. یک لیست از نوع `User` می‌تواند نقش‌های مختلف را نگه دارد و نوع واقعی شیء هنگام اجرا مشخص می‌کند کدام صفحه باز شود.
+
+`throw` به برنامه اجازه می‌دهد وقتی ادامهٔ یک متد نامعتبر یا خطرناک است، یک Exception دقیق ایجاد کند و شکست عملیات را به caller اعلام کند. Service جای مناسبی برای enforce کردن قانون‌هایی مثل ظرفیت، ثبت تکراری و سقف واحد است؛ درحالی‌که لایهٔ رابط کاربری مسئول نمایش پیام مناسب خواهد بود. هر نتیجهٔ ناموفق Exception نیست و باید میان validation، مقدار بازگشتی و Exception آگاهانه انتخاب کنیم.
 
 Boxing زمانی رخ می‌دهد که یک value type مثل `int` داخل `object` قرار بگیرد؛ Unboxing بیرون آوردن همان نوع دقیق از object است. تبدیل `Student` و `User` موضوع دیگری است: این دو reference type هستند و تبدیل میان آن‌ها Upcasting یا Downcasting نام دارد. تشخیص این تفاوت، هم فهم حافظه را بهتر می‌کند و هم جلوی خطاهای رایج در خواندن پروژه را می‌گیرد.
 
