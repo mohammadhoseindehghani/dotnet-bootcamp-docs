@@ -92,6 +92,11 @@ title: معرفی مسیر سی‌شارپ
   <div><h3>جلسهٔ پانزدهم · فایل، Serialization و Repository Pattern</h3><p><bdi dir="ltr">1405/09/12</bdi> · استفادهٔ آموزشی از AI، متدهای File، JSON، Newtonsoft.Json، self-reference loop و جداسازی روش ذخیره‌سازی</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-16/">
+  <span class="step-number">۱۶</span>
+  <div><h3>جلسهٔ شانزدهم · Delegate، Lambda، Func و Action</h3><p><bdi dir="ltr">1405/09/17</bdi> · پاس‌دادن رفتار، delegate سفارشی، method group، lambda expression، Func، Action و فیلترکردن دانشجوها</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
 
 درس‌ها به ترتیب جلسات تنظیم شده‌اند. تمرین هر جلسه فقط به مفاهیم همان جلسه و جلسه‌های قبل نیاز دارد. جلسه‌های بعدی هم‌زمان با پیشرفت بوت‌کمپ اضافه می‌شوند.
