@@ -97,6 +97,11 @@ title: معرفی مسیر سی‌شارپ
   <div><h3>جلسهٔ شانزدهم · Delegate، Lambda، Func و Action</h3><p><bdi dir="ltr">1405/09/17</bdi> · پاس‌دادن رفتار، delegate سفارشی، method group، lambda expression، Func، Action و فیلترکردن دانشجوها</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-17/">
+  <span class="step-number">۱۷</span>
+  <div><h3>جلسهٔ هفدهم · Generic، Dictionary، LINQ و IEnumerable</h3><p><bdi dir="ltr">1405/09/19</bdi> · Generic Method و Class، چند type parameter، Dictionary، Result، Extension Method و LINQ کاربردی</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
 
 درس‌ها به ترتیب جلسات تنظیم شده‌اند. تمرین هر جلسه فقط به مفاهیم همان جلسه و جلسه‌های قبل نیاز دارد. جلسه‌های بعدی هم‌زمان با پیشرفت بوت‌کمپ اضافه می‌شوند.
