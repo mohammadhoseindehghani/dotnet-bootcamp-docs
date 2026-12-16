@@ -24,7 +24,8 @@ nav = [
     { "جلسهٔ چهاردهم · مدیریت خطا و Exception Handling" = "csharp/session-14.md" },
     { "جلسهٔ پانزدهم · فایل، Serialization و Repository Pattern" = "csharp/session-15.md" },
     { "جلسهٔ شانزدهم · Delegate، Lambda، Func و Action" = "csharp/session-16.md" },
-    { "جلسهٔ هفدهم · Generic، Dictionary، LINQ و IEnumerable" = "csharp/session-17.md" }
+    { "جلسهٔ هفدهم · Generic، Dictionary، LINQ و IEnumerable" = "csharp/session-17.md" },
+    { "جلسهٔ هجدهم · Equality، Struct، Record، Null Safety و Pattern Matching" = "csharp/session-18.md" }
   ] }
 ]
 

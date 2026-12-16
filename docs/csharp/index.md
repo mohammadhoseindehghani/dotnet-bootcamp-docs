@@ -102,6 +102,11 @@ title: معرفی مسیر سی‌شارپ
   <div><h3>جلسهٔ هفدهم · Generic، Dictionary، LINQ و IEnumerable</h3><p><bdi dir="ltr">1405/09/19</bdi> · Generic Method و Class، چند type parameter، Dictionary، Result، Extension Method و LINQ کاربردی</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-18/">
+  <span class="step-number">۱۸</span>
+  <div><h3>جلسهٔ هجدهم · Equality، Struct، Record، Null Safety و Pattern Matching</h3><p><bdi dir="ltr">1405/09/24</bdi> · برابری مقدار و reference، Custom Equality، Struct و Record، Nullable Types و الگوهای شرطی مدرن</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
 
 درس‌ها به ترتیب جلسات تنظیم شده‌اند. تمرین هر جلسه فقط به مفاهیم همان جلسه و جلسه‌های قبل نیاز دارد. جلسه‌های بعدی هم‌زمان با پیشرفت بوت‌کمپ اضافه می‌شوند.
