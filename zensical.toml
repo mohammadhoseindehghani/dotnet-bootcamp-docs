@@ -6,8 +6,8 @@ site_url = "https://mohammadhoseindehghani.github.io/dotnet-bootcamp-docs/"
 extra_css = ["stylesheets/extra.css"]
 nav = [
   { "خانه" = "index.md" },
-  { "مبانی سی‌شارپ" = [
-    { "معرفی مسیر" = "csharp/index.md" },
+  { "جلسات بوت‌کمپ دات‌نت" = [
+    { "فهرست همهٔ جلسات" = "csharp/index.md" },
     { "جلسهٔ اول · ورودی و متغیر" = "csharp/session-01.md" },
     { "جلسهٔ دوم · شرط و حلقه" = "csharp/session-02.md" },
     { "جلسهٔ سوم · آرایه و متن" = "csharp/session-03.md" },
@@ -25,7 +25,8 @@ nav = [
     { "جلسهٔ پانزدهم · فایل، Serialization و Repository Pattern" = "csharp/session-15.md" },
     { "جلسهٔ شانزدهم · Delegate، Lambda، Func و Action" = "csharp/session-16.md" },
     { "جلسهٔ هفدهم · Generic، Dictionary، LINQ و IEnumerable" = "csharp/session-17.md" },
-    { "جلسهٔ هجدهم · Equality، Struct، Record، Null Safety و Pattern Matching" = "csharp/session-18.md" }
+    { "جلسهٔ هجدهم · Equality، Struct، Record، Null Safety و Pattern Matching" = "csharp/session-18.md" },
+    { "جلسهٔ نوزدهم · پایگاه داده، رابطه‌ها و شروع SQL Server" = "csharp/session-19.md" }
   ] }
 ]
 

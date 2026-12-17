@@ -21,10 +21,10 @@ hide:
 
 <div class="learning-grid">
   <a class="learning-card available" href="csharp/">
-    <div class="card-top"><span class="course-icon" dir="ltr">C#</span><span class="status">آمادهٔ یادگیری</span></div>
-    <h3>مبانی سی‌شارپ</h3>
-    <p>از مفاهیم پایه و نوشتن اولین برنامه تا آشنایی با تفکر شیءگرا؛ پایه‌های برنامه‌نویسی را محکم بساز.</p>
-    <span class="card-link">ورود به مسیر ←</span>
+    <div class="card-top"><span class="course-icon" dir="ltr">.NET</span><span class="status">آمادهٔ یادگیری</span></div>
+    <h3>جلسات بوت‌کمپ دات‌نت</h3>
+    <p>همهٔ جلسات تدریس‌شده را به‌ترتیب تاریخ دنبال کن؛ از مبانی C# و شیءگرایی تا فایل، الگوریتم، پایگاه داده و موضوعات بعدی بوت‌کمپ.</p>
+    <span class="card-link">مشاهدهٔ همهٔ جلسات ←</span>
   </a>
   <article class="learning-card">
     <div class="card-top"><span class="course-icon" dir="ltr">SQL</span><span class="status upcoming">به‌زودی</span></div>

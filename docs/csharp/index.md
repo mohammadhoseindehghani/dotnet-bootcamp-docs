@@ -1,8 +1,8 @@
 ---
-title: معرفی مسیر سی‌شارپ
+title: جلسات بوت‌کمپ دات‌نت
 ---
 
-# مبانی سی‌شارپ
+# جلسات بوت‌کمپ دات‌نت
 
 <div class="lesson-intro">اولین قدم برای توسعه با دات‌نت؛ مفاهیم را یاد بگیر، مثال‌ها را اجرا کن و با تمرین جلو برو.</div>
 
@@ -105,6 +105,11 @@ title: معرفی مسیر سی‌شارپ
 <a class="session-card" href="session-18/">
   <span class="step-number">۱۸</span>
   <div><h3>جلسهٔ هجدهم · Equality، Struct، Record، Null Safety و Pattern Matching</h3><p><bdi dir="ltr">1405/09/24</bdi> · برابری مقدار و reference، Custom Equality، Struct و Record، Nullable Types و الگوهای شرطی مدرن</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
+<a class="session-card" href="session-19/">
+  <span class="step-number">۱۹</span>
+  <div><h3>جلسهٔ نوزدهم · پایگاه داده، رابطه‌ها و شروع SQL Server</h3><p><bdi dir="ltr">1405/09/26</bdi> · Relational Database، Data Integrity، Redundancy، PK و FK، رابطه‌ها، Junction Table، SQL Server، SSMS و آشنایی با T-SQL</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
 </div>

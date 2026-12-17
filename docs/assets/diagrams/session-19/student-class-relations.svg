@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540" role="img" aria-labelledby="title desc">
+  <title id="title">Student, class, teacher relational database diagram</title>
+  <desc id="desc">A teacher has many classes. Students and classes have a many-to-many relationship implemented through the StudentClasses junction table.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#eef7f5"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#16324f" flood-opacity=".12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#287271"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#9db7c7;stroke-width:2;rx:16;filter:url(#shadow)}
+      .head{fill:#173f5f;rx:14}
+      .title{font:700 22px 'Segoe UI',sans-serif;fill:#fff}
+      .field{font:17px 'Segoe UI',sans-serif;fill:#263746}
+      .key{font:700 16px 'Segoe UI',sans-serif;fill:#0b7a75}
+      .line{stroke:#287271;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .label{font:700 17px 'Segoe UI',sans-serif;fill:#173f5f}
+      .hint{font:15px 'Segoe UI',sans-serif;fill:#52697a}
+    </style>
+  </defs>
+  <rect width="1100" height="540" rx="24" fill="url(#bg)"/>
+
+  <g transform="translate(55 55)">
+    <rect class="box" width="255" height="190"/>
+    <path class="head" d="M16 0h223a16 16 0 0 1 16 16v43H0V16A16 16 0 0 1 16 0z"/>
+    <text class="title" x="128" y="38" text-anchor="middle">Teachers</text>
+    <text class="key" x="20" y="92">PK  Id</text>
+    <text class="field" x="20" y="126">FirstName</text>
+    <text class="field" x="20" y="158">LastName</text>
+  </g>
+
+  <g transform="translate(425 55)">
+    <rect class="box" width="255" height="220"/>
+    <path class="head" d="M16 0h223a16 16 0 0 1 16 16v43H0V16A16 16 0 0 1 16 0z"/>
+    <text class="title" x="128" y="38" text-anchor="middle">Classes</text>
+    <text class="key" x="20" y="92">PK  Id</text>
+    <text class="field" x="20" y="126">Title</text>
+    <text class="key" x="20" y="160">FK  TeacherId</text>
+    <text class="field" x="20" y="194">StartDate</text>
+  </g>
+
+  <g transform="translate(790 55)">
+    <rect class="box" width="255" height="220"/>
+    <path class="head" d="M16 0h223a16 16 0 0 1 16 16v43H0V16A16 16 0 0 1 16 0z"/>
+    <text class="title" x="128" y="38" text-anchor="middle">Students</text>
+    <text class="key" x="20" y="92">PK  Id</text>
+    <text class="field" x="20" y="126">FirstName</text>
+    <text class="field" x="20" y="160">LastName</text>
+    <text class="field" x="20" y="194">Mobile</text>
+  </g>
+
+  <g transform="translate(425 355)">
+    <rect class="box" width="255" height="145"/>
+    <path class="head" d="M16 0h223a16 16 0 0 1 16 16v43H0V16A16 16 0 0 1 16 0z"/>
+    <text class="title" x="128" y="38" text-anchor="middle">StudentClasses</text>
+    <text class="key" x="20" y="92">FK  StudentId</text>
+    <text class="key" x="20" y="124">FK  ClassId</text>
+  </g>
+
+  <path class="line" d="M310 150 C350 150 380 150 425 150"/>
+  <text class="label" x="335" y="132">1</text>
+  <text class="label" x="400" y="132">N</text>
+
+  <path class="line" d="M552 275 L552 355"/>
+  <text class="label" x="565" y="310">1</text>
+  <text class="label" x="565" y="347">N</text>
+
+  <path class="line" d="M790 205 C735 235 705 335 680 405"/>
+  <text class="label" x="760" y="235">1</text>
+  <text class="label" x="695" y="380">N</text>
+
+  <text class="hint" x="552" y="525" text-anchor="middle">StudentClasses turns one many-to-many relation into two one-to-many relations.</text>
+</svg>
