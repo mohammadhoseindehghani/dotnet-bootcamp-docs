@@ -26,4 +26,9 @@ title: پایگاه داده و SQL Server
   <div><h3>جلسهٔ سوم · ساخت پایگاه داده، انواع داده و اولین کوئری‌ها</h3><p>CREATE DATABASE، CREATE TABLE، Data Types، IDENTITY، Schema، SELECT، WHERE، ORDER BY و ابزارهای سیستمی</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-04/">
+  <span class="step-number">۰۴</span>
+  <div><h3>جلسهٔ چهارم · منطق کوئری‌نویسی، SELECT، Schema، DISTINCT و TOP</h3><p>تحلیل مسئله، نظریهٔ مجموعه‌ها، منطق گزاره‌ها، FROM، Schema، یکتایی خروجی و TOP PERCENT / WITH TIES</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
