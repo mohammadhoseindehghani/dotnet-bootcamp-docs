@@ -46,4 +46,9 @@ title: پایگاه داده و SQL Server
   <div><h3>جلسهٔ هفتم · CASE، توابع تجمعی و GROUP BY</h3><p>Simple و Searched CASE، NULL، COUNT، SUM، AVG، MIN، MAX و گروه‌بندی و گزارش‌های شرطی</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-08/">
+  <span class="step-number">۰۸</span>
+  <div><h3>جلسهٔ هشتم · GROUP BY پیشرفته، AVG، HAVING و GROUPING SETS</h3><p>گروه‌بندی و NULL، میانگین روزانه، WHERE و HAVING، گزارش چندسطحی، GROUPING_ID و GROUP BY ALL</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
