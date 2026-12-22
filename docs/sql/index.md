@@ -31,4 +31,9 @@ title: پایگاه داده و SQL Server
   <div><h3>جلسهٔ چهارم · منطق کوئری‌نویسی، SELECT، Schema، DISTINCT و TOP</h3><p>تحلیل مسئله، نظریهٔ مجموعه‌ها، منطق گزاره‌ها، FROM، Schema، یکتایی خروجی و TOP PERCENT / WITH TIES</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-05/">
+  <span class="step-number">۰۵</span>
+  <div><h3>جلسهٔ پنجم · فیلتر داده، عملگرها، محاسبات و SELECT حرفه‌ای</h3><p>WHERE، AND و OR، IN و BETWEEN، محاسبات، متغیرها، اولویت عملگرها و هزینهٔ SELECT *</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
