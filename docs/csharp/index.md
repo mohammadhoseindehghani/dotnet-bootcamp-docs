@@ -112,6 +112,11 @@ title: جلسات بوت‌کمپ دات‌نت
   <div><h3>جلسهٔ نوزدهم · پایگاه داده، رابطه‌ها و شروع SQL Server</h3><p><bdi dir="ltr">1405/09/26</bdi> · Relational Database، Data Integrity، Redundancy، PK و FK، رابطه‌ها، Junction Table، SQL Server، SSMS و آشنایی با T-SQL</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-20/">
+  <span class="step-number">۲۰</span>
+  <div><h3>جلسهٔ بیستم · SQL Server، Query، Join و Group By</h3><p><bdi dir="ltr">1405/10/01</bdi> · Data Type، Identity، PK/FK، SELECT، WHERE، LIKE، انواع JOIN، Aggregate، GROUP BY، HAVING و AdventureWorks</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
 
 درس‌ها به ترتیب جلسات تنظیم شده‌اند. تمرین هر جلسه فقط به مفاهیم همان جلسه و جلسه‌های قبل نیاز دارد. جلسه‌های بعدی هم‌زمان با پیشرفت بوت‌کمپ اضافه می‌شوند.
