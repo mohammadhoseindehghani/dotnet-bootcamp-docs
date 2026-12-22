@@ -36,4 +36,9 @@ title: پایگاه داده و SQL Server
   <div><h3>جلسهٔ پنجم · فیلتر داده، عملگرها، محاسبات و SELECT حرفه‌ای</h3><p>WHERE، AND و OR، IN و BETWEEN، محاسبات، متغیرها، اولویت عملگرها و هزینهٔ SELECT *</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-06/">
+  <span class="step-number">۰۶</span>
+  <div><h3>جلسهٔ ششم · ORDER BY، صفحه‌بندی، NULL و منطق سه‌ارزشی</h3><p>مرتب‌سازی قطعی، OFFSET و FETCH، صفحه‌بندی API، TRUE / FALSE / UNKNOWN، CHECK و ISNULL</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
