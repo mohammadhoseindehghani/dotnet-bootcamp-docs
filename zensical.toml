@@ -36,7 +36,8 @@ nav = [
     { "جلسهٔ سوم · ساخت پایگاه داده، انواع داده و اولین کوئری‌ها" = "sql/session-03.md" },
     { "جلسهٔ چهارم · منطق کوئری‌نویسی، SELECT، Schema، DISTINCT و TOP" = "sql/session-04.md" },
     { "جلسهٔ پنجم · فیلتر داده، عملگرها، محاسبات و SELECT حرفه‌ای" = "sql/session-05.md" },
-    { "جلسهٔ ششم · ORDER BY، صفحه‌بندی، NULL و منطق سه‌ارزشی" = "sql/session-06.md" }
+    { "جلسهٔ ششم · ORDER BY، صفحه‌بندی، NULL و منطق سه‌ارزشی" = "sql/session-06.md" },
+    { "جلسهٔ هفتم · CASE، توابع تجمعی و GROUP BY" = "sql/session-07.md" }
   ] }
 ]
 
