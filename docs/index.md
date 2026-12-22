@@ -26,12 +26,12 @@ hide:
     <p>همهٔ جلسات تدریس‌شده را به‌ترتیب تاریخ دنبال کن؛ از مبانی C# و شیءگرایی تا فایل، الگوریتم، پایگاه داده و موضوعات بعدی بوت‌کمپ.</p>
     <span class="card-link">مشاهدهٔ همهٔ جلسات ←</span>
   </a>
-  <article class="learning-card">
-    <div class="card-top"><span class="course-icon" dir="ltr">SQL</span><span class="status upcoming">به‌زودی</span></div>
+  <a class="learning-card available" href="sql/">
+    <div class="card-top"><span class="course-icon" dir="ltr">SQL</span><span class="status">آمادهٔ یادگیری</span></div>
     <h3>پایگاه داده و SQL Server</h3>
-    <p>ذخیره و بازیابی داده‌ها، نوشتن کوئری و ارتباط بین جدول‌ها؛ داده‌ها را به بخش زندهٔ برنامه تبدیل کن.</p>
-    <span class="card-note">محتوا در حال آماده‌سازی است</span>
-  </article>
+    <p>جلسات تکمیلی طراحی پایگاه داده، SQL Server و T-SQL، همراه با توضیح عمیق، مثال و تمرین‌های کاربردی.</p>
+    <span class="card-link">مشاهدهٔ جلسات تکمیلی ←</span>
+  </a>
   <article class="learning-card">
     <div class="card-top"><span class="course-icon" dir="ltr">.NET</span><span class="status upcoming">به‌زودی</span></div>
     <h3>توسعهٔ وب با ASP.NET Core</h3>

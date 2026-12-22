@@ -1,0 +1,24 @@
+---
+title: پایگاه داده و SQL Server
+---
+
+# پایگاه داده و SQL Server
+
+<div class="lesson-intro">مسیر تکمیلی و مستقل یادگیری SQL Server و T-SQL در کنار جلسات بوت‌کمپ دات‌نت؛ از طراحی رابطه‌ای تا نوشتن پرس‌وجوهای حرفه‌ای.</div>
+
+هر جلسه شامل توضیح مفاهیم از پایه، مثال‌های متنوع، سناریوهای عملی و تمرین‌های تشریحی است. برای شروع می‌توانی [جلسهٔ نوزدهم بوت‌کمپ](../csharp/session-19.md) را نیز مرور کنی.
+
+## جلسه‌ها
+
+<div class="session-list">
+<a class="session-card" href="session-01/">
+  <span class="step-number">۰۱</span>
+  <div><h3>جلسهٔ اول · مبانی پایگاه داده و طراحی رابطه‌ای</h3><p>DBMS، RDBMS، معماری، موجودیت‌ها، کلیدها، جامعیت، روابط، وابستگی تابعی و نرمال‌سازی تا 3NF</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
+<a class="session-card" href="session-02/">
+  <span class="step-number">۰۲</span>
+  <div><h3>جلسهٔ دوم · نصب، معماری داخلی و دیتابیس‌های سیستمی SQL Server</h3><p>نصب SQL Server و SSMS، IFI، Page و Extent، پردازش کوئری، احراز هویت و System Databases</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
+</div>
