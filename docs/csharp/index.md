@@ -117,6 +117,11 @@ title: جلسات بوت‌کمپ دات‌نت
   <div><h3>جلسهٔ بیستم · SQL Server، Query، Join و Group By</h3><p><bdi dir="ltr">1405/10/01</bdi> · Data Type، Identity، PK/FK، SELECT، WHERE، LIKE، انواع JOIN، Aggregate، GROUP BY، HAVING و AdventureWorks</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-21/">
+  <span class="step-number">۲۱</span>
+  <div><h3>جلسهٔ بیست‌ویکم · ADO.NET و Dapper</h3><p><bdi dir="ltr">1405/10/03</bdi> · اتصال برنامهٔ C# به گلستان، خواندن و درج دانشجو، COUNT و DISTINCT</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
 
 درس‌ها به ترتیب جلسات تنظیم شده‌اند. تمرین هر جلسه فقط به مفاهیم همان جلسه و جلسه‌های قبل نیاز دارد. جلسه‌های بعدی هم‌زمان با پیشرفت بوت‌کمپ اضافه می‌شوند.

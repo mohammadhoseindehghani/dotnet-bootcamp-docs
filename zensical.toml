@@ -27,7 +27,8 @@ nav = [
     { "جلسهٔ هفدهم · Generic، Dictionary، LINQ و IEnumerable" = "csharp/session-17.md" },
     { "جلسهٔ هجدهم · Equality، Struct، Record، Null Safety و Pattern Matching" = "csharp/session-18.md" },
     { "جلسهٔ نوزدهم · پایگاه داده، رابطه‌ها و شروع SQL Server" = "csharp/session-19.md" },
-    { "جلسهٔ بیستم · SQL Server، Query، Join و Group By" = "csharp/session-20.md" }
+    { "جلسهٔ بیستم · SQL Server، Query، Join و Group By" = "csharp/session-20.md" },
+    { "جلسهٔ بیست‌ویکم · ADO.NET و Dapper" = "csharp/session-21.md" }
   ] },
   { "پایگاه داده و SQL Server" = [
     { "فهرست جلسات تکمیلی" = "sql/index.md" },
