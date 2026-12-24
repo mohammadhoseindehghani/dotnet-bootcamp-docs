@@ -56,4 +56,9 @@ title: پایگاه داده و SQL Server
   <div><h3>جلسهٔ نهم · ROLLUP، CUBE و پیوند جدول‌ها با JOIN</h3><p>گزارش چندسطحی، CROSS و INNER JOIN، اتصال ترکیبی و غیرمساوی، SELF JOIN، اتصال چند جدول و OUTER JOIN</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-10/">
+  <span class="step-number">۱۰</span>
+  <div><h3>جلسهٔ دهم · طراحی شرط JOIN و اتصال چند جدول</h3><p>SELF JOIN، اتصال داخلی، کلید ترکیبی، شرط‌های غیرمساوی، دامنهٔ نام مستعار و جلوگیری از دوباره‌شماری</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>

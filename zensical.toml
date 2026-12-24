@@ -39,7 +39,8 @@ nav = [
     { "جلسهٔ ششم · ORDER BY، صفحه‌بندی، NULL و منطق سه‌ارزشی" = "sql/session-06.md" },
     { "جلسهٔ هفتم · CASE، توابع تجمعی و GROUP BY" = "sql/session-07.md" },
     { "جلسهٔ هشتم · GROUP BY پیشرفته، AVG، HAVING و GROUPING SETS" = "sql/session-08.md" },
-    { "جلسهٔ نهم · ROLLUP، CUBE و پیوند جدول‌ها با JOIN" = "sql/session-09.md" }
+    { "جلسهٔ نهم · ROLLUP، CUBE و پیوند جدول‌ها با JOIN" = "sql/session-09.md" },
+    { "جلسهٔ دهم · طراحی شرط JOIN و اتصال چند جدول" = "sql/session-10.md" }
   ] }
 ]
 
