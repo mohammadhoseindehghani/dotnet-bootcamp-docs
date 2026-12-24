@@ -51,4 +51,9 @@ title: پایگاه داده و SQL Server
   <div><h3>جلسهٔ هشتم · GROUP BY پیشرفته، AVG، HAVING و GROUPING SETS</h3><p>گروه‌بندی و NULL، میانگین روزانه، WHERE و HAVING، گزارش چندسطحی، GROUPING_ID و GROUP BY ALL</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-09/">
+  <span class="step-number">۰۹</span>
+  <div><h3>جلسهٔ نهم · ROLLUP، CUBE و پیوند جدول‌ها با JOIN</h3><p>گزارش چندسطحی، CROSS و INNER JOIN، اتصال ترکیبی و غیرمساوی، SELF JOIN، اتصال چند جدول و OUTER JOIN</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
