@@ -61,4 +61,9 @@ title: پایگاه داده و SQL Server
   <div><h3>جلسهٔ دهم · طراحی شرط JOIN و اتصال چند جدول</h3><p>SELF JOIN، اتصال داخلی، کلید ترکیبی، شرط‌های غیرمساوی، دامنهٔ نام مستعار و جلوگیری از دوباره‌شماری</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-11/">
+  <span class="step-number">۱۱</span>
+  <div><h3>جلسهٔ یازدهم · OUTER JOIN، سطرهای بدون همتا و بهینه‌سازی اتصال</h3><p>LEFT، RIGHT و FULL JOIN، رفتار NULL، تفاوت ON و WHERE، شمارش سفارش‌ها، طرح اجرا و FORCE ORDER</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>

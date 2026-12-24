@@ -40,7 +40,8 @@ nav = [
     { "جلسهٔ هفتم · CASE، توابع تجمعی و GROUP BY" = "sql/session-07.md" },
     { "جلسهٔ هشتم · GROUP BY پیشرفته، AVG، HAVING و GROUPING SETS" = "sql/session-08.md" },
     { "جلسهٔ نهم · ROLLUP، CUBE و پیوند جدول‌ها با JOIN" = "sql/session-09.md" },
-    { "جلسهٔ دهم · طراحی شرط JOIN و اتصال چند جدول" = "sql/session-10.md" }
+    { "جلسهٔ دهم · طراحی شرط JOIN و اتصال چند جدول" = "sql/session-10.md" },
+    { "جلسهٔ یازدهم · OUTER JOIN، سطرهای بدون همتا و بهینه‌سازی اتصال" = "sql/session-11.md" }
   ] }
 ]
 
