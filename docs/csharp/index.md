@@ -122,6 +122,11 @@ title: جلسات بوت‌کمپ دات‌نت
   <div><h3>جلسهٔ بیست‌ویکم · ADO.NET و Dapper</h3><p><bdi dir="ltr">1405/10/03</bdi> · اتصال برنامهٔ C# به گلستان، خواندن و درج دانشجو، COUNT و DISTINCT</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-22/">
+  <span class="step-number">۲۲</span>
+  <div><h3>جلسهٔ بیست‌ودوم · آشنایی با EF Core</h3><p><bdi dir="ltr">1405/11/08</bdi> · DbContext، Migration، ثبت و خواندن دانشجو، Include و قراردادهای نگاشت</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
 
 درس‌ها به ترتیب جلسات تنظیم شده‌اند. تمرین هر جلسه فقط به مفاهیم همان جلسه و جلسه‌های قبل نیاز دارد. جلسه‌های بعدی هم‌زمان با پیشرفت بوت‌کمپ اضافه می‌شوند.
