@@ -127,6 +127,11 @@ title: جلسات بوت‌کمپ دات‌نت
   <div><h3>جلسهٔ بیست‌ودوم · آشنایی با EF Core</h3><p><bdi dir="ltr">1405/11/08</bdi> · DbContext، Migration، ثبت و خواندن دانشجو، Include و قراردادهای نگاشت</p></div>
   <span class="session-arrow" aria-hidden="true">←</span>
 </a>
+<a class="session-card" href="session-23/">
+  <span class="step-number">۲۳</span>
+  <div><h3>جلسهٔ بیست‌وسوم · فیلتر و صفحه‌بندی در EF Core</h3><p><bdi dir="ltr">1405/10/10</bdi> · Data Annotations، IQueryable، Select و Pagination</p></div>
+  <span class="session-arrow" aria-hidden="true">←</span>
+</a>
 </div>
 
 درس‌ها به ترتیب جلسات تنظیم شده‌اند. تمرین هر جلسه فقط به مفاهیم همان جلسه و جلسه‌های قبل نیاز دارد. جلسه‌های بعدی هم‌زمان با پیشرفت بوت‌کمپ اضافه می‌شوند.
